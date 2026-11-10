@@ -65,7 +65,8 @@ in
         echo >&2 "Setting up the Dock for ${cfg.username}..."
         su ${cfg.username} -s /bin/sh <<'USERBLOCK'
       haveURIs="$(${dockutil}/bin/dockutil --list | ${pkgs.coreutils}/bin/cut -f2)"
-      if ! diff -wu <(echo -n "$haveURIs") <(echo -n '${wantURIs}') >&2 ; then
+      wantURIs="$(printf '%s' ${lib.escapeShellArg wantURIs})"
+      if [ "$haveURIs" != "$wantURIs" ]; then
         echo >&2 "Resetting Dock."
         ${dockutil}/bin/dockutil --no-restart --remove all
         ${createEntries}
