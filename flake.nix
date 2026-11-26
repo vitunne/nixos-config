@@ -10,6 +10,8 @@
     };
     nix-homebrew = {
       url = "github:zhaofengli-wip/nix-homebrew";
+      # Recent core formulae require manifest_sha256 (Homebrew >= 7.0.14).
+      inputs.brew-src.url = "github:Homebrew/brew/7.0.15";
     };
     homebrew-bundle = {
       url = "github:homebrew/homebrew-bundle";
@@ -89,6 +91,11 @@
               nix-homebrew = {
                 inherit user;
                 enable = true;
+                # nix-homebrew reads version metadata from its own lock file.
+                package = nix-homebrew.inputs.brew-src // {
+                  name = "brew-7.0.15";
+                  version = "7.0.15";
+                };
                 taps = {
                   "homebrew/homebrew-core" = homebrew-core;
                   "homebrew/homebrew-cask" = homebrew-cask;

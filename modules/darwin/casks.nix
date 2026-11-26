@@ -8,6 +8,7 @@ _:
   "beekeeper-studio"
   "insomnia"
   "codex"
+  "chatgpt"
 
   "tunnelblick"
 
