@@ -23,5 +23,4 @@ _:
   "libreoffice"
   "heroic"
   "plaud"
-  "parsec"
 ]
