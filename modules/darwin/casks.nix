@@ -9,6 +9,8 @@ _:
   "insomnia"
   "codex"
   "chatgpt"
+  "antigravity"
+  "antigravity-cli"
 
   "tunnelblick"
 
