@@ -94,6 +94,7 @@ let
       { path = "${pkgs.wezterm}/Applications/WezTerm.app"; }
       { path = "/Applications/Freelens.app"; }
       { path = "/Applications/Visual Studio Code.app"; }
+      { path = "/Applications/Antigravity.app"; }
       { path = "/Applications/Mattermost.app"; }
       { path = "/Applications/Obsidian.app"; }
       { path = "/Applications/Telegram.app"; }
