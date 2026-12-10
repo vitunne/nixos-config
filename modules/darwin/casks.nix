@@ -7,10 +7,7 @@ _:
   "visual-studio-code"
   "beekeeper-studio"
   "insomnia"
-  "codex"
-  "chatgpt"
-  "antigravity"
-  "antigravity-cli"
+  "t3-code"
 
   "tunnelblick"
 
