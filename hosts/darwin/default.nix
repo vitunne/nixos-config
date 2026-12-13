@@ -12,23 +12,23 @@ let user = "victor.suzdalev"; in
 
   nix = {
     enable = false;
-    package = pkgs.nix;
-    settings = {
-      trusted-users = [ "@admin" "${user}" ];
-      substituters = [ "https://nix-community.cachix.org" "https://cache.nixos.org" ];
-      trusted-public-keys = [ "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=" ];
-    };
+    #package = pkgs.nix;
+    #settings = {
+    #  trusted-users = [ "@admin" "${user}" ];
+    #  substituters = [ "https://nix-community.cachix.org" "https://cache.nixos.org" ];
+    #  trusted-public-keys = [ "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=" ];
+    #};
 
-    gc = {
+    #gc = {
       #user = "root";
-      automatic = true;
-      interval = { Weekday = 0; Hour = 2; Minute = 0; };
-      options = "--delete-older-than 30d";
-    };
+    #  automatic = true;
+    # interval = { Weekday = 0; Hour = 2; Minute = 0; };
+    #  options = "--delete-older-than 30d";
+    #};
 
-    extraOptions = ''
-      experimental-features = nix-command flakes
-    '';
+    #extraOptions = ''
+    #  experimental-features = nix-command flakes
+    #'';
   };
 
   system.checks.verifyNixPath = false;
