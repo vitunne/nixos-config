@@ -28,7 +28,7 @@ sudo nixos-rebuild switch --flake github:vitunne/nixos-config/personal#x86_64-li
 # install deps
 xcode-select --install
 
-# select no to install upstream nix
+# install Determinate Nix
 curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
 
 # build nix darwin

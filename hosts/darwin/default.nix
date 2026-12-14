@@ -1,35 +1,13 @@
 { config, pkgs, ... }:
 
-let user = "victor.suzdalev"; in
-
 {
   imports = [
     ../../modules/darwin/home-manager.nix
     ../../modules/shared
   ];
 
-  #services.nix-daemon.enable = true;
-
-  nix = {
-    enable = false;
-    #package = pkgs.nix;
-    #settings = {
-    #  trusted-users = [ "@admin" "${user}" ];
-    #  substituters = [ "https://nix-community.cachix.org" "https://cache.nixos.org" ];
-    #  trusted-public-keys = [ "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=" ];
-    #};
-
-    #gc = {
-      #user = "root";
-    #  automatic = true;
-    # interval = { Weekday = 0; Hour = 2; Minute = 0; };
-    #  options = "--delete-older-than 30d";
-    #};
-
-    #extraOptions = ''
-    #  experimental-features = nix-command flakes
-    #'';
-  };
+  # Managed by Determinate Nix
+  nix.enable = false;
 
   system.checks.verifyNixPath = false;
 

@@ -2,7 +2,7 @@ _:
 
 [
   "hwatch"
-  "kubectl-argo-rollouts"
+  "argoproj/tap/kubectl-argo-rollouts"
   "ansible"
   "helm"
   "mas"

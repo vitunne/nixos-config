@@ -103,6 +103,12 @@
                   "argoproj/homebrew-tap" = argo-homebrew-tap;
                   "hashicorp/homebrew-tap" = vault-homebrew-tap;
                 };
+                trust = {
+                  taps = [
+                    "argoproj/tap"
+                    "hashicorp/tap"
+                  ];
+                };
                 mutableTaps = false;
                 autoMigrate = true;
               };
