@@ -36,13 +36,13 @@ let
     # If you have previously added these apps to your Mac App Store profile (but not installed them on this system),
     # you may receive an error message "Redownload Unavailable with This Apple ID".
     # This message is safe to ignore. (https://github.com/dustinlyons/nixos-config/issues/83)
-    masApps = {
+    #masApps = {
       # "AmneziaWG" = 6478942365;
-      "Magnet" = 441258766;
-      "Mattermost Desktop" = 1614666244;
+      #"Magnet" = 441258766;
+      #"Mattermost Desktop" = 1614666244;
       #"Happ" = 6746188973;
       #"Microsoft To Do" = 1274495053;
-    };
+    #};
   };
 
   # `brew bundle` (used by the homebrew module) only installs missing mas apps,

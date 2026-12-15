@@ -24,16 +24,20 @@ sudo nixos-rebuild switch --flake github:vitunne/nixos-config/personal#x86_64-li
 ```
 
 ##### mac
-```
-# install deps
+```sh
+# install Xcode Command Line Tools
 xcode-select --install
 
-# install Determinate Nix
-curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+# install Lix (open a new shell after installation)
+curl -sSf -L https://install.lix.systems/lix | sh -s -- install
 
-# build nix darwin
-nix build nix-darwin
+# back up files managed by nix-darwin if present (Lix installer creates them)
+for f in /etc/nix/nix.conf /etc/bashrc /etc/zshrc; do
+  [ -f "$f" ] && [ ! -L "$f" ] && sudo mv "$f" "$f.before-nix-darwin"
+done
 
-# run flake
-sudo ./result/bin/darwin-rebuild switch --flake "github:vitunne/nixos-config/personal#aarch64-darwin" && sudo rm /result/bin/darwin-rebuild
+# bootstrap nix-darwin and apply the flake
+sudo nix --extra-experimental-features 'nix-command flakes' run github:LnL7/nix-darwin/master#darwin-rebuild -- switch --flake "github:vitunne/nixos-config/personal#aarch64-darwin"
 ```
+
+If migrating from Determinate Nix on an existing Mac, uninstall it first with `/nix/nix-installer uninstall`, then follow the steps above.
